@@ -1,32 +1,595 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sergio Orion | Portfolio</title>
-    <style>
-        html, body
-        {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            background-image: url('img/Static2.gif');
-        }
-        #pagina {
-            display: block;
-            width: 100%;
-            height: 100vh;
-            border: none; }
-    </style>
+    <title>Sergio Orion | @Ori</title>
+    <meta name="description" content="Sergio Orion (@Ori) · Estudiante de Desarrollo de Software con interés en ciberseguridad, pentesting, sistemas Linux y desarrollo de videojuegos.">
+    <link rel="icon" href="img/pengo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            document.documentElement.dataset.theme = localStorage.getItem('ori-theme') || 'dark';
+        })();
+    </script>
 </head>
 <body>
-    <audio id="musica" src="src/music/3. Let's Have A Good Day.mp3" loop></audio>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <audio id="musica" src="src/music/3. Let's Have A Good Day.mp3" loop preload="none"></audio>
 
-    <iframe id="pagina" src="src/html/home.html"></iframe>
+ 
+    <header class="header" id="header">
+        <a href="#inicio" class="brand" aria-label="Inicio">
+            <span class="brand-logo"><img src="/img/70817073.jpg" alt=""></span>
+            <span class="brand-name">@Ori</span>
+        </a>
 
-    <script>
-        const musica = document.getElementById('musica');
-        musica.play().catch(() => {});
-    </script>
+        <nav class="nav" id="nav" aria-label="Principal">
+            <a href="#proyectos" class="nav-link">Proyectos</a>
+            <a href="#certificados" class="nav-link">Certificados</a>
+            <a href="#trayectoria" class="nav-link">Trayectoria</a>
+            <a href="#bitacora" class="nav-link">Bitácora</a>
+            <a href="#contacto" class="nav-link">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+            <a class="pill pill-mono hide-sm" href="https://github.com/Ori31" target="_blank" rel="noopener">github.com/Ori31 ↗</a>
+            <button class="icon-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Reproducir música" title="Música: Let's Have A Good Day">
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+                <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </button>
+            <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="contenido">
+
+   
+        <section class="hero" id="inicio">
+            <div class="hero-inner">
+                <span class="chip reveal">~/ori — software &amp; ciberseguridad</span>
+                <h1 class="hero-title reveal">
+                    <span class="line">BIENVENIDO,</span>
+                    <span class="line">SOY ORI<span class="dot">_</span></span>
+                </h1>
+                <img class="hero-mascot" src="img/pengo.png" alt="Pengo">
+                <p class="hero-sub reveal">Bienvenido a mi espacio digital. Soy un desarrollador enfocado en crear soluciones eficientes y seguras, con mucho gusto por el aprendizaje de distintas tecnologías.</p>
+
+                <div class="hero-bottom reveal">
+                    <a href="#proyectos" class="btn btn-primary">Ver proyectos →</a>
+                    <a href="#bitacora" class="btn btn-ghost">Leer bitácora</a>
+                </div>
+            </div>
+
+            <div class="wm-pane json-card reveal" aria-label="Estado actual">
+                <div class="wm-bar">
+                    <span>[ori@arch ~]$ cat status.json</span>
+                    <span>utf-8 // ro</span>
+                </div>
+                <pre><code>{
+  <k>"user"</k>: <s>"@Ori"</s>,
+  <k>"status"</k>: <s>"online"</s>,
+  <k>"focus"</k>: [<s>"cybersecurity"</s>, <s>"dev"</s>],
+  <k>"system_secured"</k>: <b class="t">true</b>
+}</code></pre>
+            </div>
+        </section>
+
+
+   
+        <section class="section about" id="sobre-mi">
+            <div class="divider" aria-hidden="true"></div>
+            <div class="container about-grid">
+                <div class="about-photo reveal">
+                    <img src="img/1779899490103.jpg" alt="Sergio Orion">
+                    <span class="sticker">@Ori</span>
+                    <img class="about-pat" src="img/penguin-pat.gif" alt="">
+                </div>
+                <div class="about-text">
+                    <span class="chip reveal">Sobre mí</span>
+                    <h2 class="h2 reveal">SERGIO<br>ORION<span class="dot">.</span></h2>
+                    <p class="lead reveal">Tengo 21 años y soy estudiante de Desarrollo de Software en el Tecnológico de Software, con fuerte interés en la ciberseguridad y el pentesting.</p>
+                    <div class="about-cols reveal">
+                        <div>
+                            <h3 class="mono-label">Habilidades técnicas</h3>
+                            <ul class="tags">
+                                <li>Java</li><li>Bash</li><li>JavaScript</li><li>HTML</li><li>Git y GitHub</li><li>CSS</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="mono-label">Intereses</h3>
+                            <ul class="tags">
+                                <li>Ciberseguridad</li><li>Sistemas Linux</li><li>Desarrollo de videojuegos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+   
+        <section class="section" id="proyectos">
+            <div class="divider" aria-hidden="true"></div>
+            <div class="container">
+                <span class="chip reveal">Personales y de la universidad</span>
+                <div class="section-head">
+                    <h2 class="h1 peek-wrap reveal">
+                        <img class="peek" src="img/penguin-dance-pengu.gif" alt="">
+                        PROYECTOS<span class="dot">.</span>
+                    </h2>
+                    <a class="btn btn-ghost reveal" href="https://github.com/Ori31" target="_blank" rel="noopener">github.com/Ori31 →</a>
+                </div>
+            </div>
+
+            <div class="carousel" id="carousel" tabindex="0" aria-label="Proyectos">
+             
+                <article class="card">
+                    <a class="card-cover" href="https://github.com/Ori31/ScanLux" target="_blank" rel="noopener" aria-label="Repositorio de ScanLux">
+                        <div class="wm-pane">
+                            <div class="wm-bar"><span>Ori31/ScanLux</span><span>bash</span></div>
+                            <pre class="code-view"><code><span class="ln">$</span> sudo ./scanlux.sh
+<span class="cm"># [1] Escaneo de red (Nmap)</span>
+<span class="cm"># [2] Auditoría de permisos críticos</span>
+<span class="ln">&gt;</span> op: 2
+<span class="ok">[OK]</span> /etc/passwd   0644 root:root
+<span class="ok">[OK]</span> /etc/shadow   0640 root:shadow
+<span class="wn">[!!]</span> /etc/ssh/sshd_config revisar</code></pre>
+                        </div>
+                    </a>
+                    <div class="card-info">
+                        <div>
+                            <h3 class="card-title">ScanLux <span class="card-kind">Bash/Shell</span></h3>
+                            <p class="card-desc">Herramienta interactiva de seguridad escrita en Bash. Utiliza un diseño modular para realizar escaneos de red con Nmap y verificar permisos de archivos críticos en el sistema.</p>
+                        </div>
+                        <a class="round-btn" href="https://github.com/Ori31/ScanLux" target="_blank" rel="noopener" aria-label="Link del repositorio ScanLux">↗</a>
+                    </div>
+                </article>
+
+
+                <article class="card">
+                    <a class="card-cover" href="https://github.com/Ori31/ReproductorMusica" target="_blank" rel="noopener" aria-label="Repositorio del Reproductor MP3">
+                        <div class="wm-pane">
+                            <div class="wm-bar"><span>Ori31/ReproductorMusica</span><span>electron</span></div>
+                            <div class="mp3-pane">
+                                <img src="img/lain.gif" alt="">
+                                <pre class="code-view"><code><span class="cm">// electron desktop</span>
+src/
+├─ main.js
+├─ preload.js
+└─ player.js
+<span class="ok">▶</span> Let's Have A Good Day.mp3</code></pre>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="card-info">
+                        <div>
+                            <h3 class="card-title">Reproductor MP3 <span class="card-kind">ElectronJS</span></h3>
+                            <p class="card-desc">Aplicación de escritorio funcional desarrollada para explorar el framework Electron, gestionando recursos locales y una interfaz personalizada.</p>
+                        </div>
+                        <a class="round-btn" href="https://github.com/Ori31/ReproductorMusica" target="_blank" rel="noopener" aria-label="Link del repositorio Reproductor MP3">↗</a>
+                    </div>
+                </article>
+
+            
+                <article class="card">
+                    <a class="card-cover" href="https://github.com/Josspoot/POKEMON_ProyectoFinal" target="_blank" rel="noopener" aria-label="Repositorio Proyecto Pokémon">
+                        <div class="wm-pane">
+                            <div class="wm-bar"><span>POKEMON_ProyectoFinal</span><span>java</span></div>
+                            <pre class="code-view"><code><span class="ln">01</span> <b>public abstract class</b> Pokemon
+<span class="ln">02</span>     <b>implements</b> Combatiente {
+<span class="ln">03</span>   <b>protected</b> String nombre;
+<span class="ln">04</span>   <b>protected int</b> hp;
+<span class="ln">05</span>   <b>public abstract void</b> atacar(
+<span class="ln">06</span>       Pokemon rival) <b>throws</b> CombateException;
+<span class="ln">07</span> }</code></pre>
+                        </div>
+                    </a>
+                    <div class="card-info">
+                        <div>
+                            <h3 class="card-title">Proyecto Pokémon <span class="card-kind">Java</span></h3>
+                            <p class="card-desc">Proyecto escolar en el cual pusimos a prueba nuestros conocimientos en Java y en Programación Orientada a Objetos con el uso de clases, interfaces, excepciones, etc.</p>
+                        </div>
+                        <a class="round-btn" href="https://github.com/Josspoot/POKEMON_ProyectoFinal" target="_blank" rel="noopener" aria-label="Link del repositorio Proyecto Pokémon">↗</a>
+                    </div>
+                </article>
+
+             
+                <article class="card">
+                    <a class="card-cover" href="https://github.com/Ori31/Calculadora" target="_blank" rel="noopener" aria-label="Repositorio Calculadora">
+                        <div class="wm-pane">
+                            <div class="wm-bar"><span>Ori31/Calculadora</span><span>js</span></div>
+                            <pre class="code-view"><code><span class="ln">14</span> <b>function</b> calcular() {
+<span class="ln">15</span>   <b>try</b> {
+<span class="ln">16</span>     pantalla.value = eval(pantalla.value);
+<span class="ln">17</span>   } <b>catch</b> (err) {
+<span class="ln">18</span>     pantalla.value = <span class="ok">"SYNTAX ERROR"</span>;
+<span class="ln">19</span>   }
+<span class="ln">20</span> }</code></pre>
+                        </div>
+                    </a>
+                    <div class="card-info">
+                        <div>
+                            <h3 class="card-title">Calculadora <span class="card-kind">JavaScript</span></h3>
+                            <p class="card-desc">Una calculadora básica hecha con JavaScript la cual busca parecerse a las calculadoras de mano que te encuentras en el centro o tienditas.</p>
+                        </div>
+                        <a class="round-btn" href="https://github.com/Ori31/Calculadora" target="_blank" rel="noopener" aria-label="Link del repositorio Calculadora">↗</a>
+                    </div>
+                </article>
+
+             
+                <article class="card">
+                    <a class="card-cover" href="https://github.com/Ori31/JuegoGameJam" target="_blank" rel="noopener" aria-label="Repositorio Homebrew 3DS">
+                        <div class="wm-pane">
+                            <div class="wm-bar"><span>Ori31/JuegoGameJam</span><span>lua · 3ds</span></div>
+                            <pre class="code-view"><code><span class="cm">-- LovePotion · Nintendo 3DS</span>
+<span class="ln">08</span> <b>function</b> love.draw(screen)
+<span class="ln">09</span>   <b>if</b> screen ~= <span class="ok">"bottom"</span> <b>then</b>
+<span class="ln">10</span>     dibujarEscena(escenaActual)
+<span class="ln">11</span>   <b>else</b>
+<span class="ln">12</span>     dibujarOpciones(dialogo.opciones)
+<span class="ln">13</span>   <b>end</b>
+<span class="ln">14</span> <b>end</b></code></pre>
+                        </div>
+                    </a>
+                    <div class="card-info">
+                        <div>
+                            <h3 class="card-title">Homebrew Nintendo 3DS <span class="card-kind">Lua</span></h3>
+                            <p class="card-desc">Desarrollo de software y videojuegos para la consola portátil utilizando Lovebrew, LovePotion y scripts en Lua. Tiene las mecánicas básicas de una novela visual para comprender cómo se desarrolla en 3DS.</p>
+                        </div>
+                        <a class="round-btn" href="https://github.com/Ori31/JuegoGameJam" target="_blank" rel="noopener" aria-label="Link del repositorio Homebrew 3DS">↗</a>
+                    </div>
+                </article>
+
+          
+                <article class="card">
+                    <a class="card-cover" href="https://github.com/Ori31/CasinoTec" target="_blank" rel="noopener" aria-label="Repositorio Casino Java">
+                        <div class="wm-pane">
+                            <div class="wm-bar"><span>Ori31/CasinoTec</span><span>java · cli</span></div>
+                            <pre class="code-view"><code><span class="ln">$</span> java -jar CasinoTec.jar
+=============================
+  CASINO TEC — MODO CONSOLA
+=============================
+ [1] Blackjack   [2] Ruleta
+ [3] Dados       [0] Salir
+<span class="ln">&gt;</span> elige una opción: _</code></pre>
+                        </div>
+                    </a>
+                    <div class="card-info">
+                        <div>
+                            <h3 class="card-title">Casino Java <span class="card-kind">Java</span></h3>
+                            <p class="card-desc">Varios minijuegos hechos junto con compañeros de la universidad para practicar lo visto en clase. Por ahora todo en consola, aunque queremos pasarlo a interfaz gráfica.</p>
+                        </div>
+                        <a class="round-btn" href="https://github.com/Ori31/CasinoTec" target="_blank" rel="noopener" aria-label="Link del repositorio Casino Java">↗</a>
+                    </div>
+                </article>
+
+             
+                <article class="card">
+                    <a class="card-cover" href="https://github.com/Ori31/Multiutilidades" target="_blank" rel="noopener" aria-label="Repositorio Multiutilidades">
+                        <div class="wm-pane">
+                            <div class="wm-bar"><span>Ori31/Multiutilidades</span><span>wip</span></div>
+                            <pre class="code-view"><code><span class="ln">$</span> git status
+On branch rewrite
+<span class="wn">Changes not staged for commit:</span>
+  modified: src/Main.java
+  modified: src/Utilidades.java
+
+<span class="cm"># rehaciendo estructura...</span></code></pre>
+                        </div>
+                    </a>
+                    <div class="card-info">
+                        <div>
+                            <h3 class="card-title">Multiutilidades <span class="card-kind">Java · WIP</span></h3>
+                            <p class="card-desc">Conjunto de archivos donde practico mis habilidades en Java para resolver problemas cotidianos de mi día a día. Por problemas técnicos la ando rehaciendo.</p>
+                        </div>
+                        <a class="round-btn" href="https://github.com/Ori31/Multiutilidades" target="_blank" rel="noopener" aria-label="Link del repositorio Multiutilidades">↗</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="container carousel-ctrl">
+                <div class="ctrl-group">
+                    <button class="round-btn" type="button" data-carousel="prev" aria-label="Anterior">←</button>
+                    <button class="round-btn" type="button" data-carousel="next" aria-label="Siguiente">→</button>
+                </div>
+                <a class="link-arrow" href="https://github.com/Ori31?tab=repositories" target="_blank" rel="noopener">Ver todos los repositorios en GitHub →</a>
+            </div>
+        </section>
+
+    
+        <section class="section" id="intereses">
+            <div class="divider" aria-hidden="true"></div>
+            <div class="container">
+                <span class="chip reveal">Áreas de estudio</span>
+                <h2 class="h1 reveal">EN QUÉ ANDO<br>METIDO<span class="dot">.</span></h2>
+                <p class="lead reveal">Lo que estoy practicando dentro y fuera de la universidad: desde scripts para auditar Linux hasta backend y juegos experimentales.</p>
+            </div>
+
+            <div class="container services">
+                <ol class="service-list">
+                    <li class="service reveal">
+                        <span class="num">01</span>
+                        <div class="service-name"><h3>CIBER&shy;SEGURIDAD</h3><p>redes, auditoría básica y pentesting</p></div>
+                        <ul class="tags"><li>Nmap</li><li>Ethical hacking</li><li>Permisos Linux</li></ul>
+                    </li>
+                    <li class="service reveal">
+                        <span class="num">02</span>
+                        <div class="service-name"><h3>SISTEMAS LINUX</h3><p>uso diario en Arch y scripting en Bash</p></div>
+                        <ul class="tags"><li>Arch Linux</li><li>Bash</li><li>CLI</li></ul>
+                    </li>
+                    <li class="service reveal">
+                        <span class="num">03</span>
+                        <div class="service-name"><h3>BACKEND &amp; WEB</h3><p>POO, APIs y arquitectura MVC</p></div>
+                        <ul class="tags"><li>Java</li><li>Spring</li><li>.NET</li><li>JS / HTML / CSS</li></ul>
+                    </li>
+                    <li class="service reveal">
+                        <span class="num">04</span>
+                        <div class="service-name"><h3>VIDEOJUEGOS</h3><p>game jams, narrativa y consolas</p></div>
+                        <ul class="tags"><li>Unity</li><li>Lua</li><li>LovePotion 3DS</li></ul>
+                    </li>
+                </ol>
+                <figure class="services-art reveal">
+                    <img src="img/azupenguin.gif" alt="Pingüino Azumanga">
+                </figure>
+            </div>
+        </section>
+
+     
+        <section class="section" id="trayectoria">
+            <div class="divider" aria-hidden="true"></div>
+            <div class="container">
+                <div class="exp-head">
+                    <div>
+                        <span class="chip reveal">Eventos y formación</span>
+                        <h2 class="h1 reveal">TRAYECTORIA<span class="dot">.</span></h2>
+                    </div>
+                    <img class="exp-mascot reveal" src="img/lain.gif" alt="">
+                </div>
+
+                <div class="stats reveal">
+                    <div class="stat"><b>7</b><span>Repos públicos</span></div>
+                    <div class="stat"><b>8</b><span>Certificados</span></div>
+                    <div class="stat"><b>2</b><span>Certs en curso</span></div>
+                    <div class="stat stat-fill"><b>Arch</b><span>Sistema diario</span></div>
+                </div>
+
+                <ol class="timeline">
+                    <li class="tl-item reveal">
+                        <span class="tl-when">GAME JAM</span>
+                        <div class="tl-card">
+                            <div class="tl-text">
+                                <h3>Global Game Jam</h3>
+                                <p class="tl-where">Unity // Narrativa interactiva</p>
+                                <p>Participación en la Global Game Jam: desarrollo de la lógica de diálogos y decisiones usando el motor de Unity. Enfoque en narrativa interactiva y estética experimental.</p>
+                            </div>
+                            <button class="tl-img" type="button" data-lightbox="img/1770236229385.jpeg" data-caption="Global Game Jam">
+                                <img src="img/1770236229385.jpeg" alt="Global Game Jam" loading="lazy">
+                            </button>
+                        </div>
+                    </li>
+                    <li class="tl-item reveal">
+                        <span class="tl-when">EVENTO</span>
+                        <div class="tl-card">
+                            <div class="tl-text">
+                                <h3>Invent for the Planet</h3>
+                                <p class="tl-where">Análisis técnico // Presentación</p>
+                                <p>Diseño de un sistema circular de materiales centrado en el hogar. Colaboré en la creación de una propuesta para convertir desechos textiles en materiales de construcción. Mi rol implicó el análisis de datos técnicos y el desarrollo de la presentación del proyecto, destacando la viabilidad comercial y el impacto ambiental positivo.</p>
+                            </div>
+                            <button class="tl-img" type="button" data-lightbox="img/1772488934514.jpeg" data-caption="Invent for the Planet">
+                                <img src="img/1772488934514.jpeg" alt="Invent for the Planet" loading="lazy">
+                            </button>
+                        </div>
+                    </li>
+                    <li class="tl-item reveal">
+                        <span class="tl-when">ACTUAL</span>
+                        <div class="tl-card">
+                            <div class="tl-text">
+                                <h3>Tecnológico de Software</h3>
+                                <p class="tl-where">Estudiante de Desarrollo de Software</p>
+                                <p>Enfocado en las materias de la carrera, aprendiendo .NET y Java con Spring (APIs y MVC), mejorando mi inglés y avanzando con certificaciones de seguridad y nube.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+     
+        <section class="section" id="certificados">
+            <div class="divider" aria-hidden="true"></div>
+            <div class="container">
+                <span class="chip reveal">Cursos y badges</span>
+                <div class="section-head">
+                    <h2 class="h1 reveal">CERTIFICADOS<span class="dot">.</span></h2>
+                    <p class="mono-small reveal">[ clic en cualquiera para ampliar ]</p>
+                </div>
+
+                <div class="cert-filters reveal" role="tablist" aria-label="Filtrar certificados">
+                    <button class="filter on" type="button" data-filter="all">Todos (8)</button>
+                    <button class="filter" type="button" data-filter="sec">Ciberseguridad</button>
+                    <button class="filter" type="button" data-filter="cloud">AWS Cloud</button>
+                    <button class="filter" type="button" data-filter="java">Java</button>
+                    <button class="filter" type="button" data-filter="linux">Linux</button>
+                </div>
+
+                <div class="cert-grid">
+                    <button class="cert reveal" type="button" data-cat="linux" data-lightbox="img/Certificados/PDF.js%20viewer_page-0001.jpg" data-caption="Hands-on Introduction to Linux Commands and Shell Scripting">
+                        <span class="cert-img"><img src="img/Certificados/PDF.js%20viewer_page-0001.jpg" alt="" loading="lazy"></span>
+                        <span class="cert-name">Hands-on Introduction to Linux Commands and Shell Scripting</span><span class="cert-tag">Linux / Shell</span>
+                    </button>
+                    <button class="cert reveal" type="button" data-cat="sec" data-lightbox="img/Certificados/cybersecurity-fundamentals.png" data-caption="Cybersecurity Fundamentals">
+                        <span class="cert-img badge"><img src="img/Certificados/cybersecurity-fundamentals.png" alt="" loading="lazy"></span>
+                        <span class="cert-name">Cybersecurity Fundamentals</span><span class="cert-tag">IBM SkillsBuild</span>
+                    </button>
+                    <button class="cert reveal" type="button" data-cat="sec" data-lightbox="img/I2CS__1_.png" data-caption="Introduction to Cybersecurity">
+                        <span class="cert-img badge"><img src="img/I2CS__1_.png" alt="" loading="lazy"></span>
+                        <span class="cert-name">Introduction to Cybersecurity</span><span class="cert-tag">Cisco</span>
+                    </button>
+                    <button class="cert reveal" type="button" data-cat="cloud" data-lightbox="img/Certificados/aws-academy-graduate-cloud-foundations-training-bad(1).png" data-caption="AWS Cloud Foundations">
+                        <span class="cert-img badge"><img src="img/Certificados/aws-academy-graduate-cloud-foundations-training-bad(1).png" alt="" loading="lazy"></span>
+                        <span class="cert-name">AWS Cloud Foundations</span><span class="cert-tag">AWS Academy</span>
+                    </button>
+                    <button class="cert reveal" type="button" data-cat="cloud" data-lightbox="img/Certificados/aws-academy-graduate-cloud-operations-training-badg.png" data-caption="AWS Cloud Operations">
+                        <span class="cert-img badge"><img src="img/Certificados/aws-academy-graduate-cloud-operations-training-badg.png" alt="" loading="lazy"></span>
+                        <span class="cert-name">AWS Cloud Operations</span><span class="cert-tag">AWS Academy</span>
+                    </button>
+                    <button class="cert reveal" type="button" data-cat="java" data-lightbox="img/certificadoJava.png" data-caption="Java Basic">
+                        <span class="cert-img"><img src="img/certificadoJava.png" alt="" loading="lazy"></span>
+                        <span class="cert-name">Java Basic</span><span class="cert-tag">HackerRank</span>
+                    </button>
+                    <button class="cert reveal" type="button" data-cat="java" data-lightbox="img/Certificados/f76587d7-ff9e-4e7d-89a4-ccc24ba37351.png" data-caption="Java Intermedio">
+                        <span class="cert-img"><img src="img/Certificados/f76587d7-ff9e-4e7d-89a4-ccc24ba37351.png" alt="" loading="lazy"></span>
+                        <span class="cert-name">Java Intermedio</span><span class="cert-tag">Sololearn</span>
+                    </button>
+                    <button class="cert reveal" type="button" data-cat="sec" data-lightbox="img/f4c6254f-f164-4003-8fc3-ecb7fbb98b5f_page-0001.jpg" data-caption="Curso Ethical Hacking">
+                        <span class="cert-img"><img src="img/f4c6254f-f164-4003-8fc3-ecb7fbb98b5f_page-0001.jpg" alt="" loading="lazy"></span>
+                        <span class="cert-name">Curso Ethical Hacking</span><span class="cert-tag">Ciberseguridad</span>
+                    </button>
+                </div>
+
+                <div class="in-progress reveal">
+                    <span class="mono-label">En proceso:</span>
+                    <span class="pill"><span class="pulse"></span>Cybersecurity Essentials</span>
+                    <span class="pill"><span class="pulse"></span>Google Cloud Cybersecurity</span>
+                </div>
+            </div>
+        </section>
+
+     
+        <section class="section" id="bitacora">
+            <div class="divider" aria-hidden="true"></div>
+            <div class="container diary-grid">
+                <div class="diary-intro">
+                    <span class="chip reveal">&gt; Bitácora de desarrollo _</span>
+                    <h2 class="h1 reveal">ORI'S<br>DEV DIARY<span class="dot">_</span></h2>
+                    <p class="lead reveal">Bienvenido a mi bitácora de desarrollo. Aquí documento mis retos técnicos, configuraciones de entorno y las soluciones a los problemas que surgen mientras escribo código o ajusto mi sistema. Un espacio para el aprendizaje continuo.</p>
+                    <img class="diary-pengo reveal" src="img/pengo.png" alt="">
+                </div>
+
+                <div class="wm-pane diary reveal">
+                    <div class="wm-bar"><span>nvim ~/bitacora.md</span><span>8 entradas // utf-8</span></div>
+                    <div class="diary-scroll">
+                        <article class="entry"><time>05/12/2026</time><p>Durante estas semanas empecé a aprender sobre .NET y Java con Spring, esto me está ayudando a aprender sobre temas como APIs y el MVC.</p></article>
+                        <article class="entry"><time>Febrero – Mayo</time><p>Estos meses me centré en las clases de la universidad y en mejorar mi inglés, de igual manera empecé a realizar certificados sobre distintas tecnologías.</p></article>
+                        <article class="entry"><time>04/01/2026</time><p>Tuve unos problemas con mi Arch Linux por lo que tuve que hacer una reinstalación completa del mismo, pero gracias a que subo mis proyectos a GitHub no perdí tantos proyectos que tenía en proceso.</p></article>
+                        <article class="entry"><time>30/12/2025</time><p>Modifiqué completamente el estilo del CSS y añadí otra columna de información para un mejor formato.</p></article>
+                        <article class="entry"><time>28/12/2025</time><p>El último proyecto que hice fue una calculadora en JavaScript, el proyecto me sirvió como repaso y pude aprender sobre métodos de JavaScript como por ejemplo el <code>eval</code>.</p></article>
+                        <article class="entry"><time>11/12/2025</time><p>En estos días estuve concentrado en pasar las materias de la uni pero de paso aprendí a usar muchísimo mejor GitHub y GitHub Pages, por lo que ahora estoy haciendo varios proyectos y los estoy subiendo en GitHub Pages para poder hacer mi portafolio.</p></article>
+                        <article class="entry"><time>21/11/2025</time><p>En estos días tuve un avance impresionante con un proyecto personal q tenía, este es un reproductor MP3 hecho con Electron, la vdd me es muy divertido hacer todo esto, no tuve muchos problemas al hacer el MP3 y he estado aprendiendo bastante de JavaScript por lo q ha sido muy educativo.</p></article>
+                        <article class="entry"><time>07/11/2025</time><p>El día de hoy tuve un día normal en la universidad, de hecho el día estuvo extremadamente tranquilo, solo fue ver temas y ver en programación estructurada los arrays, y un ejercicio sobre cómo ordenarlos y buscar un número; vimos distintos métodos de búsqueda y de ordenamiento como bubble sort, quick sort, búsqueda binaria, etc.</p></article>
+                        <p class="eof">~</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+     
+        <div class="big-marquee" aria-hidden="true">
+            <div class="big-track">
+                <span>CONTACTO</span><i>//</i><span>@ORI31</span><i>//</i><span>CONTACTO</span><i>//</i><span>@ORI31</span><i>//</i>
+            </div>
+        </div>
+
+       
+        <section class="section contact" id="contacto">
+            <div class="container contact-grid">
+                <form class="contact-form reveal" id="contactForm">
+                    <div class="wm-bar form-bar"><span>nuevo-mensaje.eml</span><span>to: OrionHuerta@protonmail.com</span></div>
+                    <div class="form-body">
+                        <label>Nombre
+                            <input type="text" name="nombre" placeholder="Tu nombre" required>
+                        </label>
+                        <label>Correo
+                            <input type="email" name="email" placeholder="tu@correo.com" required>
+                        </label>
+                        <label>Asunto
+                            <input type="text" name="asunto" placeholder="Proyecto, prácticas, ciberseguridad, duda…">
+                        </label>
+                        <label>Mensaje
+                            <textarea name="mensaje" rows="5" placeholder="Escribe tu mensaje…" required></textarea>
+                        </label>
+                        <button class="btn btn-primary btn-block" type="submit">Abrir en cliente de correo →</button>
+                    </div>
+                </form>
+
+                <aside class="contact-card reveal">
+                    <div class="static" aria-hidden="true"></div>
+                    <span class="chip chip-inv">@Ori // contacto directo</span>
+                    <h2 class="h2">CONTÁCTAME.</h2>
+                    <p>Si quieres hablar sobre algún proyecto, prácticas, ciberseguridad, Linux o colaborar en algo, aquí tienes mis datos directos:</p>
+
+                    <div class="direct-data">
+                        <div>
+                            <span class="data-k">Correo electrónico</span>
+                            <div class="copy-row">
+                                <a href="mailto:OrionHuerta@protonmail.com">OrionHuerta@protonmail.com</a>
+                                <button class="copy-btn" type="button" data-copy="OrionHuerta@protonmail.com">copiar</button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="data-k">Número de teléfono</span>
+                            <a href="tel:+529994582902">+52 999 458 2902</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-links">
+                        <a class="pill pill-inv" href="https://github.com/Ori31" target="_blank" rel="noopener"><img src="img/github.png" alt="">GitHub</a>
+                        <a class="pill pill-inv" href="https://www.linkedin.com/in/sergiosergio-huerta-56253331b/" target="_blank" rel="noopener"><img src="img/linkedin.png" alt="">LinkedIn</a>
+                    </div>
+
+                    <img class="contact-mascot" src="img/pengo.png" alt="">
+                </aside>
+            </div>
+        </section>
+
+       
+        <section class="section" id="gustos">
+            <div class="divider" aria-hidden="true"></div>
+            <div class="container more-head">
+                <div>
+                    <span class="chip reveal">Fuera de la terminal</span>
+                    <h2 class="h1 reveal">GUSTOS &amp;<br>REFERENCIAS<span class="dot">.</span></h2>
+                </div>
+                <img class="more-mascot reveal" src="img/penguin-dance-pengu.gif" alt="">
+            </div>
+            <div class="container gallery">
+                <figure class="g-card reveal"><img src="img/lain-serial-experiments-lain.gif" alt="Serial Experiments Lain" loading="lazy"><figcaption>SERIAL EXPERIMENTS LAIN</figcaption></figure>
+                <figure class="g-card reveal"><img src="img/monster.jpg" alt="Monster" loading="lazy"><figcaption>MONSTER</figcaption></figure>
+                <figure class="g-card reveal"><img src="img/f8d270a53b169510abb185970a456eee.jpg" alt="Manga" loading="lazy"><figcaption>MANGA</figcaption></figure>
+                <figure class="g-card reveal"><img src="img/37a0f8e74137e7622cdbb03bae36bd84.jpg" alt="Videojuegos" loading="lazy"><figcaption>Videojuegos</figcaption></figure>
+            </div>
+        </section>
+    </main>
+
+   
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="#inicio" class="brand"><span class="brand-logo"><img src="img/70817073.jpg" alt=""></span><span class="brand-name">@Ori</span></a>
+            <div class="footer-mid">
+                <span class="pill pill-soft"><span class="pulse green"></span>Disponible para trabajar</span>
+                <button class="pill" id="musicBtn2" type="button">♪ <span data-music-label>Let's Have A Good Day</span></button>
+                <button class="pill" id="motionBtn" type="button">❚❚ <span>Pausar GIFs/animación</span></button>
+            </div>
+            <p class="mono-small">Sergio Orion · HTML + CSS + JS puro</p>
+        </div>
+    </footer>
+
+   
+    <dialog class="lightbox" id="lightbox">
+        <button class="icon-btn lb-close" type="button" aria-label="Cerrar">✕</button>
+        <img id="lbImg" src="" alt="">
+        <p id="lbCaption"></p>
+    </dialog>
+
+    <script src="src/js/index.js"></script>
 </body>
 </html>
